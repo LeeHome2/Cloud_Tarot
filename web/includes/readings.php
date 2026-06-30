@@ -44,6 +44,25 @@ function get_readings($filter = 'all') {
     return $stmt->fetchAll();
 }
 
+// 오늘(당일) 이미 뽑은 '오늘의 타로' 1건 — 없으면 null
+function get_today_daily() {
+    $user = current_user();
+    $uid  = $user['id'] ?? 0;
+    $pdo  = db();
+    if ($pdo === null) {
+        $today = date('Y-m-d');
+        foreach (array_reverse($_SESSION['mock_readings'] ?? []) as $r) {
+            if ($r['type'] === 'daily' && substr($r['created_at'], 0, 10) === $today) return $r;
+        }
+        return null;
+    }
+    $stmt = $pdo->prepare(
+        "SELECT * FROM readings WHERE user_id = ? AND type = 'daily' AND DATE(created_at) = CURDATE() ORDER BY id DESC LIMIT 1"
+    );
+    $stmt->execute([$uid]);
+    return $stmt->fetch() ?: null;
+}
+
 // 단건 조회 (본인 것만)
 function get_reading($id) {
     $user = current_user();
