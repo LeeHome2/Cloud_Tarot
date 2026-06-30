@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>클라우드 타로 - 당신의 운명을 비추는 별빛</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #111225;
+            color: #e1e0fb;
+            overflow-x: hidden;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .stardust {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.2;
+            animation: drift 120s linear infinite;
+        }
+
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .tarot-card-inner {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .tarot-card.flipped .tarot-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .tarot-card-front, .tarot-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+        }
+
+        .tarot-card-back {
+            background: linear-gradient(135deg, #1d1e32 0%, #323348 100%);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tarot-card-front {
+            transform: rotateY(180deg);
+        }
+
+        .inner-glow:hover {
+            box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .gold-gradient-btn {
+            background: linear-gradient(90deg, #f2ca50 0%, #e9c349 100%);
+            transition: all 0.3s ease;
+        }
+
+        .gold-gradient-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px rgba(242, 202, 80, 0.4);
+        }
+
+        .moon-loader {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #f2ca50;
+            border-radius: 50%;
+            position: relative;
+            animation: moon-phase 2s infinite linear;
+        }
+
+        @keyframes moon-phase {
+            0% { clip-path: inset(0 50% 0 0); }
+            50% { clip-path: inset(0 0 0 0); }
+            100% { clip-path: inset(0 50% 0 0); }
+        }
+
+        /* Rounded typography override */
+        .rounded-font {
+            font-family: 'Noto Sans KR', sans-serif;
+            letter-spacing: -0.02em;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#401e67",
+                        "surface-container-high": "#27283d",
+                        "tertiary-container": "#c8a3f4",
+                        "surface-tint": "#e9c349",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-surface-variant": "#d0c5af",
+                        "on-secondary-fixed-variant": "#494265",
+                        "on-secondary-container": "#b9afd8",
+                        "surface-variant": "#323348",
+                        "surface": "#111225",
+                        "background": "#111225",
+                        "tertiary": "#e0c3ff",
+                        "surface-container": "#1d1e32",
+                        "primary-container": "#d4af37",
+                        "surface-bright": "#37374d",
+                        "surface-container-highest": "#323348",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e1e0fb",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#cbc1eb",
+                        "on-secondary": "#332c4d",
+                        "on-surface": "#e1e0fb",
+                        "tertiary-fixed-dim": "#dab9ff",
+                        "on-tertiary-container": "#56357d",
+                        "on-tertiary-fixed-variant": "#57367f",
+                        "on-primary-fixed-variant": "#574500",
+                        "primary-fixed": "#ffe088",
+                        "on-primary-fixed": "#241a00",
+                        "outline": "#99907c",
+                        "secondary": "#cbc1eb",
+                        "inverse-primary": "#735c00",
+                        "on-primary-container": "#554300",
+                        "on-background": "#e1e0fb",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#4d4635",
+                        "surface-dim": "#111225",
+                        "primary": "#f2ca50",
+                        "tertiary-fixed": "#eedbff",
+                        "surface-container-low": "#191a2d",
+                        "error-container": "#93000a",
+                        "secondary-container": "#494265",
+                        "on-secondary-fixed": "#1d1636",
+                        "surface-container-lowest": "#0b0c1f",
+                        "inverse-on-surface": "#2e2f43",
+                        "on-tertiary-fixed": "#2a0251",
+                        "secondary-fixed": "#e7deff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "stack-md": "24px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Noto Sans KR", "Noto Serif KR"],
+                        "headline-md": ["Noto Sans KR", "Noto Serif KR"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-lg": ["Noto Sans KR", "Noto Serif KR"],
+                        "headline-xl": ["Noto Sans KR", "Noto Serif KR"],
+                        "body-md": ["Be Vietnam Pro"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-md text-body-md rounded-font">
+<div class="stardust"></div>
+<!-- Top Navigation Bar -->
+<header class="bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border-b border-primary/30 shadow-[0_0_15px_rgba(212,175,55,0.1)] docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg text-primary-fixed bg-clip-text">클라우드 타로</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-headline-md text-headline-md text-primary border-b-2 border-primary pb-1 transition-all duration-300 ease-in-out" href="#">오늘의 타로</a>
+<a class="font-headline-md text-headline-md text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-in-out" href="#">주제별 타로</a>
+<a class="font-headline-md text-headline-md text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-in-out" href="#">상담 기록</a>
+</nav>
+<button class="text-primary-fixed-dim font-label-sm text-label-sm hover:bg-primary/10 rounded-lg px-4 py-2 transition-all">Logout</button>
+</div>
+</header>
+<main class="relative z-10 max-w-container-max mx-auto px-gutter py-stack-lg min-h-[819px]">
+<!-- Hero / Intro Section -->
+<section class="text-center mb-stack-lg" id="draw-intro">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-stack-sm">클라우드 타로</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl mx-auto mb-stack-md">
+            오늘 하루의 흐름을 카드 3장으로 확인해보세요. <br/>
+            우주의 기운이 당신에게 전하는 메시지를 읽어드립니다.
+        </p>
+<div id="draw-action-container">
+<button class="gold-gradient-btn text-on-primary font-bold px-10 py-4 rounded-full uppercase tracking-widest text-label-sm hover:scale-105 transform transition-transform" onclick="startDrawing()">
+                오늘의 카드 뽑기
+            </button>
+</div>
+<!-- Hidden already drawn state -->
+<div class="hidden" id="already-drawn-message">
+<div class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 border border-primary/30 text-primary">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-sm">오늘의 타로는 이미 뽑았습니다.</span>
+</div>
+</div>
+</section>
+<!-- Tarot Card Display Section -->
+<section class="hidden opacity-0 transition-opacity duration-1000" id="result-section">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- Card 1: Past -->
+<div class="flex flex-col items-center gap-4">
+<span class="font-label-sm text-primary-fixed uppercase tracking-widest">과거 (Past)</span>
+<div class="tarot-card w-48 h-80 relative cursor-pointer" id="card-0">
+<div class="tarot-card-inner w-full h-full relative">
+<div class="tarot-card-back shadow-2xl">
+<span class="material-symbols-outlined text-primary/40 text-6xl" data-weight="fill">auto_awesome</span>
+</div>
+<div class="tarot-card-front overflow-hidden rounded-xl border-2 border-primary">
+<div class="w-full h-full bg-cover bg-center" data-alt="A mystical tarot card artwork depicting 'The Moon' in a minimalist, ethereal style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsCCRNsEX6-DJSVlpJleSS8AkRRlqIXfjk5tOiFgQwdInn-nMm5OPDn2XNuP4ygmhXoFHHefdnH4dIAFLoTsKs0Nwkfbpx_6YPz54maWHNt9G5oz32shHx1mDAv7YjdhHiZsT7GHGFZcETR5_AFiXpc9z7VLq4Eb-LcKb789lkGnOQH5Zk8VjAyuq5wNGtVqQbWNJzjkh2u68E3Fx5UzecQfSd7OjBRqMxDXKR-2UURfQXy0Q68CQtl69wqVfnKjrzq6s3rr2ydOgz')"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Present -->
+<div class="flex flex-col items-center gap-4">
+<span class="font-label-sm text-primary-fixed uppercase tracking-widest">현재 (Present)</span>
+<div class="tarot-card w-48 h-80 relative cursor-pointer" id="card-1">
+<div class="tarot-card-inner w-full h-full relative">
+<div class="tarot-card-back shadow-2xl">
+<span class="material-symbols-outlined text-primary/40 text-6xl" data-weight="fill">auto_awesome</span>
+</div>
+<div class="tarot-card-front overflow-hidden rounded-xl border-2 border-primary">
+<div class="w-full h-full bg-cover bg-center" data-alt="A minimalist tarot card illustration of 'The Sun'." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAmQAHpp92u4FBrJUj7EEumj6osSRzIcQFUDET3gjahd-lrAmYjF9cqu4arPVg6api5bdVP66S0eWoG87zGVE4tg3oyByTOtpvih533uKZ0qgI5j1d8nzVPxycadT-zEGqkdRTraKHxC8aJrFxbra0M4ipFKnQ4XdkfU2x-ijQ51fOzezieAVhEd7JAzNiP8NtSuMF1OAaQs3p4zI_b4juPSZp703mnQKfqFyr4gQ5Lusc5vRT-g-AZvnpaoMDtPuyowWNqesqn0wr-')"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Future -->
+<div class="flex flex-col items-center gap-4">
+<span class="font-label-sm text-primary-fixed uppercase tracking-widest">미래 (Future)</span>
+<div class="tarot-card w-48 h-80 relative cursor-pointer" id="card-2">
+<div class="tarot-card-inner w-full h-full relative">
+<div class="tarot-card-back shadow-2xl">
+<span class="material-symbols-outlined text-primary/40 text-6xl" data-weight="fill">auto_awesome</span>
+</div>
+<div class="tarot-card-front overflow-hidden rounded-xl border-2 border-primary">
+<div class="w-full h-full bg-cover bg-center" data-alt="A modern tarot card design for 'The Star'." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuJ7YA9-Yk3RjKkOKxNiauNXY-5qz62WArwrP-5OfoMl1Pyva_iM32QrmrAJ9kFkIsc4cfLk-1CN0CAYRDwHoOBkggkLTH4va-uYu0oeWfqVu6dgoPx1oqwNQjqXR6K3s1OuZIzzTFq5Y4wT60YL9yq6iKM6Xui16gnfDTiXLqviB5lk2wzEG3zAVy_IVU7F7es8CEtL22CTqAGNSYCHZZo-M6LwND_OUhEpAg1X-t5k1bU6-lE2b4tNCqoXYBdSsP-Dwl2EF58L4X')"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Advice Box -->
+<div class="max-w-3xl mx-auto glass-panel p-stack-md rounded-2xl relative overflow-hidden" id="ai-advice">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h2 class="font-headline-md text-headline-md text-primary">오늘의 운세 해석</h2>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-primary/20 pb-6">
+<div>
+<span class="text-xs text-on-surface-variant block mb-1">과거의 영향</span>
+<p class="font-bold text-primary-fixed">XVIII. 달 (The Moon)</p>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant block mb-1">현재의 상태</span>
+<p class="font-bold text-primary-fixed">XIX. 태양 (The Sun)</p>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant block mb-1">미래의 흐름</span>
+<p class="font-bold text-primary-fixed">XVII. 별 (The Star)</p>
+</div>
+</div>
+<div class="font-body-md leading-relaxed text-on-surface">
+                        오늘 당신의 운세는 '혼란을 지나 빛나는 성공으로' 향하고 있습니다. 과거의 불확실했던 고민들이(달) 현재의 명확한 에너지(태양)를 만나 해결될 조짐을 보입니다. 스스로를 믿고 추진력을 발휘하기 가장 좋은 날입니다. 다가올 미래(별)는 당신에게 희망적인 보상을 약속하고 있으니, 오늘 하루의 밝은 기운을 온전히 누리시기 바랍니다.
+                    </div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="glass-panel px-3 py-1 rounded-full text-xs text-primary-fixed border-primary/30">#성공</span>
+<span class="glass-panel px-3 py-1 rounded-full text-xs text-primary-fixed border-primary/30">#명확함</span>
+<span class="glass-panel px-3 py-1 rounded-full text-xs text-primary-fixed border-primary/30">#희망</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Loading State -->
+<div class="hidden fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background/80 backdrop-blur-lg" id="loading-state">
+<div class="moon-loader mb-6"></div>
+<p class="font-headline-md text-primary animate-pulse">운명의 카드를 섞는 중입니다...</p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-primary/20 full-width mt-stack-lg">
+<div class="flex flex-col items-center gap-unit py-stack-md w-full max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-primary mb-4">클라우드 타로</div>
+<p class="font-label-sm text-label-sm text-primary-fixed-dim opacity-80 mb-4 px-gutter text-center">© 2024 클라우드 타로. 길을 찾는 영혼들을 위한 신비로운 안내서.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+    function startDrawing() {
+        const loading = document.getElementById('loading-state');
+        const result = document.getElementById('result-section');
+        const introBtn = document.getElementById('draw-action-container');
+        const drawnMsg = document.getElementById('already-drawn-message');
+
+        loading.classList.remove('hidden');
+
+        setTimeout(() => {
+            loading.classList.add('hidden');
+            result.classList.remove('hidden');
+            introBtn.classList.add('hidden');
+            drawnMsg.classList.remove('hidden');
+            
+            setTimeout(() => {
+                result.classList.replace('opacity-0', 'opacity-100');
+                flipCardsSequentially();
+            }, 100);
+
+            sessionStorage.setItem('tarot_drawn_today', 'true');
+        }, 2500);
+    }
+
+    function flipCardsSequentially() {
+        const cards = document.querySelectorAll('.tarot-card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('flipped');
+                setTimeout(() => {
+                    card.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.4)';
+                }, 400);
+            }, index * 600);
+        });
+    }
+
+    window.addEventListener('load', () => {
+        if (sessionStorage.getItem('tarot_drawn_today') === 'true') {
+            document.getElementById('draw-action-container').classList.add('hidden');
+            document.getElementById('already-drawn-message').classList.remove('hidden');
+            document.getElementById('result-section').classList.remove('hidden', 'opacity-0');
+            
+            document.querySelectorAll('.tarot-card').forEach(card => {
+                card.classList.add('flipped');
+                card.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.4)';
+                card.style.transition = 'none';
+            });
+        }
+    });
+</script>
+</body></html>

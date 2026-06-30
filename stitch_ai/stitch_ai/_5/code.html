@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>클라우드 타로 - 상담 기록</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Gowun+Batang:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #111225;
+            color: #e1e0fb;
+            overflow-x: hidden;
+            font-family: 'Be Vietnam Pro', 'Gowun Batang', serif;
+        }
+        .font-headline {
+            font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease-in-out;
+            border-radius: 1.5rem;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        .stardust-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1b3a 0%, #111225 100%);
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f2ca50 0%, #e9c349 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tarot-mini-card {
+            aspect-ratio: 2/3.5;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<div class="stardust-bg" id="stardust"></div>
+<!-- TopNavBar -->
+<header class="bg-surface/30 dark:bg-surface/30 backdrop-blur-xl font-headline docked full-width top-0 sticky border-b border-primary/30 shadow-[0_0_15px_rgba(212,175,55,0.1)] transition-all duration-300 ease-in-out z-50">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">cloud</span>
+<div class="font-headline-lg text-headline-lg text-primary-fixed bg-clip-text font-bold tracking-tight">
+                클라우드 타로
+            </div>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">오늘의 타로</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">주제별 타로</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-medium" href="#">상담 기록</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">커뮤니티</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 text-on-surface-variant hover:bg-primary/10 transition-all font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">person</span>
+                내 정보
+            </button>
+<button class="text-on-surface-variant hover:bg-primary/10 rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-gutter py-stack-lg min-h-screen">
+<!-- Header & Tabs -->
+<div class="flex flex-col md:flex-row justify-between items-end mb-stack-md gap-stack-sm">
+<div>
+<h1 class="font-headline-xl text-headline-xl gold-gradient-text mb-2">상담 기록</h1>
+<p class="text-on-surface-variant max-w-xl">당신의 운명이 머물다 간 흔적들을 살펴보세요. 과거의 조언이 현재의 길이 될 수 있습니다.</p>
+</div>
+<div class="flex bg-surface-container-low p-1.5 rounded-2xl glass-card border-primary/10">
+<button class="px-6 py-2 rounded-xl font-label-sm text-label-sm transition-all bg-primary-container text-on-primary-container shadow-lg">전체 보기</button>
+<button class="px-6 py-2 rounded-xl font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary">오늘의 타로</button>
+<button class="px-6 py-2 rounded-xl font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary">주제별 타로</button>
+</div>
+</div>
+<!-- Records Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-md">
+<!-- Record Card 1 -->
+<div class="glass-card p-stack-md flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Today's Reading</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">2024.05.22 08:45</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">오늘의 운세는 어떨까요?</h3>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex gap-3 my-2">
+<div class="tarot-mini-card w-16" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARKDCqsiddHk8VTrRdtPj7vCubdLUfr4fyYXYePtPU_8-uP9oltA_ZIb8SvdaVivYoAMd4OIBY4yDx4-oSHh6Qu7GTpTgg16vE7wx7Aa5q3f03jTTJH9KSTNNaZ05QvntBzv1crfWNgLbPvz8CUD3Y7qJhgN2pvW1JNeYmPM3dKNywF4_TxuY7hspIp_kLoYigcmK_cRooOgZoWsUcRhx6xI0-psq23w3TwdWKqglpx5oAiWv0g4pMY8F8wB-VjxPuJd99ho1f8pbh')"></div>
+<div class="tarot-mini-card w-16" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOzBc01ykEPRjBcE1oOwrOynlS-sih2q2d_XqE0Mr9WVRSegiKz3npL3iMyo61rYJZFPZfndXcWOsQwoeFb0zi4kKkvyk9tZOMrBp5f78Nd1t-MYTBxuljQfNAIbi8MOaDV4OkafZ8lZTLR9IjjnXYr_nHt_UekHwGnWzAsabTTK-SO5CJA5SwKWU3Fe8JtPsjbf2sSnDa7PohOR8JymQjnleL0nlwkNxwofrFZPCHj_-d3IFV91CjYSr5vplBPWEGL6QBMzBTOunk')"></div>
+<div class="tarot-mini-card w-16" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDG-igRFVU3UW2VTpyDGWWj7ZQ4XFzndE3qQYCg1JtMI1jSYBd9SwIDLEXtEntLtVwaAia1Dl9mlrYmdx78SgHYe_wdaT2dSEW73IH3JMFRNBlEKe9uvjzFk8uOE_yHv67-YreOAoRMti1-QAzSjpqEvNgty3xqi5ym3f46BQsNsZpw6LxU_QnnoZ5wKFVj4c875E6un5C37J3e-dgp9Q_eeFdKWkP7W-gHCNTrti8PeML52beI_5foVTY-BGEBycsGx-nB7yoNyEtZ')"></div>
+</div>
+<div class="bg-surface-container-high/50 p-4 rounded-2xl border-l-4 border-primary">
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                    "오늘은 긍정적인 에너지가 가득한 날입니다. 당신의 창의성이 빛을 발하고 주변 사람들에게 영감을 줄 수 있는 기회가 찾아올 것입니다. 내면의 목소리에 귀를 기울이며 자신감을 가지고 행동하세요."
+                </p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/5 rounded-full text-[11px] text-primary border border-primary/20 font-medium">#성취</span>
+<span class="px-3 py-1 bg-white/5 rounded-full text-[11px] text-primary border border-primary/20 font-medium">#기쁨</span>
+</div>
+<button class="flex items-center gap-1 text-primary hover:underline font-label-sm text-label-sm">
+                    상세 보기 <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Record Card 2 -->
+<div class="glass-card p-stack-md flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 bg-tertiary-container/20 text-tertiary border border-tertiary/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Topic: Love</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">2024.05.20 22:15</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">그 사람과의 관계는 어떻게 변할까요?</h3>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex gap-3 my-2">
+<div class="tarot-mini-card w-16" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9nYJQA0Fz4xMwA8kVVBdOi0JzbFyMlaUzEHte-ZbOONvajlRUbEPCtyhOTsQ4n2oscVsC0nWuYLVzqN8sVtukxpsSy707DhYWIgrC1lyto0O4-8Vq9ev2fxyDfENiFj8VL6MMR4OYvVowT-k63m7QHFIECc7dlTp4UElIgQil98_F5guYnESJULlqQ228wTqSg8kCdclejfWCVcLn6OP9nYnxo9xrIRuVGVtyihWYIfEygQUsZvbUE0E5p2BMgZ_aUFfjZIxwbExH')"></div>
+<div class="tarot-mini-card w-16" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtTwY-MkuIVEaZ5Qqb68GIOm5XSrVpg9FQO0kYVkEVyvvdAPw93VSZODU5nj3IWwdPhLNncascGbIxS5hFoJcntX20z1e05W-9J5cjV_yQHAxC_ODMocuPA0gIJMuRTmO8KmXgug5xrIgy1JytVYHVUskQxDW-l-DxRIWIyoqeqPzG9ayb5iCs1VJ910NUZOr6HsOnu_juyLDEKfzIoJo-nFNPSANX_dm6mlFSFUL2zLNw-x9I1ElcfjJEn5rFlCNWgoKH4IQiDJGi')"></div>
+<div class="tarot-mini-card w-16" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaZYYbBlsHDx4hy63EmHtxWO0pOeMJ_ZaCXM2iER-TKqcos2tYQignxrCVlnlteRpI6o7b6t6K7jtyWe4K4Nv8hi01dFFZmLXnMxsZ1Qntkyn03Mkkj0fKJ7JfB_FwERxANsSmSNM7QRq8C5Mx0-_clei4qMYx1NcONz5LMYn0N62vPx-c0uowgbmpKhCNHGnxw_lG1yqH1uwLPaFFKr2_YO1Py6KGCfwjsfUQi0vEOHKwOkBmyxNRizlQxUyCJsIDL2mgNXVfSTDo')"></div>
+</div>
+<div class="bg-surface-container-high/50 p-4 rounded-2xl border-l-4 border-tertiary">
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                    "감정의 흐름이 깊어지는 시기입니다. 서로에 대한 신뢰가 견고해지겠지만, 가끔은 말하지 못한 오해가 생길 수 있으니 솔직한 대화가 필요합니다. 달의 조언에 따라 직감을 믿으세요."
+                </p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/5 rounded-full text-[11px] text-tertiary border border-tertiary/20 font-medium">#대화</span>
+<span class="px-3 py-1 bg-white/5 rounded-full text-[11px] text-tertiary border border-tertiary/20 font-medium">#감정</span>
+</div>
+<button class="flex items-center gap-1 text-primary hover:underline font-label-sm text-label-sm">
+                    상세 보기 <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination or Empty State Toggle (For Demo) -->
+<div class="mt-stack-lg flex justify-center">
+<button class="text-on-surface-variant/40 hover:text-on-surface-variant text-xs transition-colors underline" id="showEmptyState">기록 비우기 (데모용)</button>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex flex-col items-center justify-center py-24 text-center" id="emptyState">
+<div class="w-24 h-24 mb-6 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-5xl opacity-50">auto_awesome</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">아직 상담 기록이 없습니다.</h2>
+<p class="text-on-surface-variant mb-stack-md max-w-sm">새로운 타로 상담을 시작하여 당신의 운명을 확인하고 기록해보세요.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform shadow-lg shadow-primary/20">상담 시작하기</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width mt-stack-lg border-t border-primary/20">
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-md mb-8">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-2xl">cloud</span>
+<div class="font-headline-md text-headline-md text-primary font-bold">클라우드 타로</div>
+</div>
+<p class="text-on-surface-variant text-sm max-w-sm leading-relaxed mb-6">
+                    구름 속의 신비로운 지혜를 전해드립니다. 당신의 고민과 소망을 타로 카드로 풀어내어 더 나은 미래로 향하는 길을 안내합니다.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all border border-primary/10" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all border border-primary/10" href="#">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-on-surface font-bold mb-4">서비스</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">오늘의 타로</a></li>
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">주제별 타로</a></li>
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">상담 기록</a></li>
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">커뮤니티</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-on-surface font-bold mb-4">고객지원</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">자주 묻는 질문</a></li>
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">1:1 문의하기</a></li>
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">개인정보처리방침</a></li>
+<li><a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">이용약관</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-primary-fixed-dim font-label-sm text-label-sm opacity-60">
+                © 2024 클라우드 타로. 길을 찾는 영혼들을 위한 신비로운 안내서.
+            </p>
+<div class="flex gap-4">
+<span class="text-on-surface-variant text-xs">CS: support@cloudtarot.com</span>
+<span class="text-on-surface-variant text-xs">TEL: 02-1234-5678</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Stardust animation
+    const stardust = document.getElementById('stardust');
+    const starCount = 100;
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2 + 1 + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+        star.style.animationDelay = Math.random() * 5 + 's';
+        stardust.appendChild(star);
+    }
+
+    // Demo Toggle
+    const toggleBtn = document.getElementById('showEmptyState');
+    const grid = document.querySelector('.grid');
+    const emptyState = document.getElementById('emptyState');
+    let isEmpty = false;
+
+    toggleBtn.addEventListener('click', () => {
+        isEmpty = !isEmpty;
+        if (isEmpty) {
+            grid.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            toggleBtn.innerText = '기록 복구하기 (데모용)';
+        } else {
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            toggleBtn.innerText = '기록 비우기 (데모용)';
+        }
+    });
+
+    // Hover Effect on Cards
+    const cards = document.querySelectorAll('.glass-card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+</script>
+</body></html>

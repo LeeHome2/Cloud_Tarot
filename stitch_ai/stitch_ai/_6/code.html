@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>클라우드 타로 - 오늘의 타로</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#d0c5af",
+                    "on-tertiary-fixed": "#2a0251",
+                    "primary-fixed": "#ffe088",
+                    "secondary-fixed-dim": "#cbc1eb",
+                    "on-secondary-fixed": "#1d1636",
+                    "surface-container": "#1d1e32",
+                    "surface-variant": "#323348",
+                    "secondary": "#cbc1eb",
+                    "inverse-on-surface": "#2e2f43",
+                    "secondary-container": "#494265",
+                    "on-tertiary-container": "#56357d",
+                    "tertiary-fixed-dim": "#dab9ff",
+                    "on-surface": "#e1e0fb",
+                    "primary-fixed-dim": "#e9c349",
+                    "surface-bright": "#37374d",
+                    "on-tertiary-fixed-variant": "#57367f",
+                    "on-primary": "#3c2f00",
+                    "inverse-surface": "#e1e0fb",
+                    "surface-dim": "#111225",
+                    "surface-container-highest": "#323348",
+                    "on-tertiary": "#401e67",
+                    "outline-variant": "#4d4635",
+                    "on-secondary-fixed-variant": "#494265",
+                    "surface-tint": "#e9c349",
+                    "surface-container-high": "#27283d",
+                    "secondary-fixed": "#e7deff",
+                    "inverse-primary": "#735c00",
+                    "on-error": "#690005",
+                    "on-primary-container": "#554300",
+                    "surface-container-lowest": "#0b0c1f",
+                    "tertiary-fixed": "#eedbff",
+                    "on-secondary-container": "#b9afd8",
+                    "outline": "#99907c",
+                    "on-secondary": "#332c4d",
+                    "tertiary-container": "#c8a3f4",
+                    "background": "#111225",
+                    "on-primary-fixed-variant": "#574500",
+                    "primary-container": "#d4af37",
+                    "error-container": "#93000a",
+                    "tertiary": "#e0c3ff",
+                    "surface": "#111225",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#f2ca50",
+                    "on-primary-fixed": "#241a00",
+                    "on-background": "#e1e0fb",
+                    "surface-container-low": "#191a2d",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-lg": "48px",
+                    "unit": "8px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "container-max": "1200px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Noto Sans KR"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "headline-xl": ["Noto Sans KR"],
+                    "headline-md": ["Noto Sans KR"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Noto Sans KR"],
+                    "body-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #111225;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(242, 202, 80, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(224, 195, 255, 0.05) 0%, transparent 40%);
+            overflow-x: hidden;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .stardust {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s ease-in-out;
+            border-radius: 1rem;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.05);
+        }
+
+        .tarot-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .tarot-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .tarot-card.flipped .tarot-inner {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<div class="stardust"></div>
+<nav class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 px-margin-mobile lg:px-gutter py-4">
+<div class="max-w-container-max mx-auto flex items-center justify-between">
+<a class="flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary text-3xl">cloud</span>
+<span class="text-headline-md font-bold text-primary tracking-tight">클라우드 타로</span>
+</a>
+<div class="hidden md:flex items-center gap-stack-md">
+<a class="text-body-md font-medium hover:text-primary transition-colors" href="#">오늘의 운세</a>
+<a class="text-body-md font-medium hover:text-primary transition-colors" href="#">주제별 타로</a>
+<a class="text-body-md font-medium hover:text-primary transition-colors" href="#">전문가 상담</a>
+</div>
+<button class="material-symbols-outlined md:hidden">menu</button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter py-stack-lg">
+<header class="text-center mb-stack-lg">
+<h1 class="text-headline-xl mb-4">오늘의 타로</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                당신의 오늘을 위해 구름이 전하는 특별한 메시지. <br class="hidden md:block"/>
+                차분한 마음으로 카드를 골라보세요.
+            </p>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Example Card 1 -->
+<div class="glass-card p-6 flex flex-col gap-4">
+<div class="aspect-[2/3] bg-surface-container rounded-lg overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-5xl text-primary">visibility</span>
+</div>
+<img alt="Tarot Card" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM2jWPlW7lnxHjfIl7YukZfWcuEEKohotkZmaD5SdQ-6h9EfAvGzhaZBsXP_HegkNIhTRI7p6hA_LvGqdDqopSs9BNFYYpLnsuEDLJJaRiHBhF272grzjtg9IfUkfGHiqFvo_UEuSxQycXKYynDKP6-HmsUPyBCKx1yfdbT3J66jBUgJNogK9AqcAc5_VLZJdjXjGqKbDRgUk3E-HyGDXDR1ukTC7oR2wa9GUPR9US3kdsL4OsM3-r_C_UOPw6y9_9B0Hvo5Ze3RBf"/>
+</div>
+<div>
+<h3 class="text-headline-md mb-2">연애운</h3>
+<p class="text-body-md text-on-surface-variant">새로운 인연이 다가오거나 현재의 관계가 깊어지는 날입니다.</p>
+</div>
+<button class="mt-auto py-3 bg-primary text-on-primary font-bold rounded-full hover:bg-primary-fixed transition-colors">
+                    카드 뽑기
+                </button>
+</div>
+<!-- Example Card 2 -->
+<div class="glass-card p-6 flex flex-col gap-4">
+<div class="aspect-[2/3] bg-surface-container rounded-lg overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-5xl text-primary">visibility</span>
+</div>
+<img alt="Tarot Card" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt9fASKYF74guxYuoPIC3GBP6865sTiHLSqKWowxUqcaVlBERyL2Yonxw6OlQyiq02IdWv_Nd72AS5RY5tkbMwzHQvl4H2Sow2Gt4mRZStVx5Bz5Q5-lq33Xi8E9PD9ZRaOAgAwHdISQt4_mURiKo7CoJPSCpRjrX_3QsopOxFQdKkMlY4FOAtkgbKN_bio5ZK5WrB98EXJtN1NFLqXwshthfeveFJ5w-heXD9NRU6ll8cXko_gZEYEsavtT98Q7-O02cWyLYmecuv"/>
+</div>
+<div>
+<h3 class="text-headline-md mb-2">금전운</h3>
+<p class="text-body-md text-on-surface-variant">뜻밖의 이익이 생기거나 계획했던 지출을 줄일 수 있는 기회입니다.</p>
+</div>
+<button class="mt-auto py-3 bg-primary text-on-primary font-bold rounded-full hover:bg-primary-fixed transition-colors">
+                    카드 뽑기
+                </button>
+</div>
+<!-- Example Card 3 -->
+<div class="glass-card p-6 flex flex-col gap-4">
+<div class="aspect-[2/3] bg-surface-container rounded-lg overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-5xl text-primary">visibility</span>
+</div>
+<img alt="Tarot Card" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbVLmtFXwFJ5hkesl5Nf3cnBJ0gBeC4ePfZ24OFxskls3KJ-4t5sRX3zsekFKe3Qrismuu5zaHCpvNKdvHJZZsWAkSFekC9bxMDW4sLQljmZF-RSKOiijMTbVXjX00PRe3Wl8oFAx8IQP72sPEBQGw3_yAj-D4Vc-jGOjAIC8UYUnLQnF9IA1X4BzsFBrZCDcUU-AY89DPzsYxwBePOvb9tjbu4LK8xkDdoowRwcbhNVSGBH3XO_FFl9hHqxOUldZWY6tICBBLY75H"/>
+</div>
+<div>
+<h3 class="text-headline-md mb-2">성공운</h3>
+<p class="text-body-md text-on-surface-variant">노력했던 일이 결실을 맺거나 새로운 도전을 시작하기에 좋은 기운입니다.</p>
+</div>
+<button class="mt-auto py-3 bg-primary text-on-primary font-bold rounded-full hover:bg-primary-fixed transition-colors">
+                    카드 뽑기
+                </button>
+</div>
+</section>
+</main>
+<footer class="border-t border-outline-variant/30 py-12 px-margin-mobile lg:px-gutter mt-stack-lg">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">cloud</span>
+<span class="text-headline-md font-bold text-primary">클라우드 타로</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">© 2024 클라우드 타로. All rights reserved.</p>
+</div>
+<div class="flex gap-stack-md text-on-surface-variant">
+<a class="hover:text-primary" href="#">이용약관</a>
+<a class="hover:text-primary" href="#">개인정보처리방침</a>
+<a class="hover:text-primary" href="#">고객센터</a>
+</div>
+</div>
+</footer>
+</body></html>

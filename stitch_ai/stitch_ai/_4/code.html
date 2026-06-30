@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>클라우드 타로 - 회원가입</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#d0c5af",
+                    "on-tertiary-fixed": "#2a0251",
+                    "primary-fixed": "#ffe088",
+                    "secondary-fixed-dim": "#cbc1eb",
+                    "on-secondary-fixed": "#1d1636",
+                    "surface-container": "#1d1e32",
+                    "surface-variant": "#323348",
+                    "secondary": "#cbc1eb",
+                    "inverse-on-surface": "#2e2f43",
+                    "secondary-container": "#494265",
+                    "on-tertiary-container": "#56357d",
+                    "tertiary-fixed-dim": "#dab9ff",
+                    "on-surface": "#e1e0fb",
+                    "primary-fixed-dim": "#e9c349",
+                    "surface-bright": "#37374d",
+                    "on-tertiary-fixed-variant": "#57367f",
+                    "on-primary": "#3c2f00",
+                    "inverse-surface": "#e1e0fb",
+                    "surface-dim": "#111225",
+                    "surface-container-highest": "#323348",
+                    "on-tertiary": "#401e67",
+                    "outline-variant": "#4d4635",
+                    "on-secondary-fixed-variant": "#494265",
+                    "surface-tint": "#e9c349",
+                    "surface-container-high": "#27283d",
+                    "secondary-fixed": "#e7deff",
+                    "inverse-primary": "#735c00",
+                    "on-error": "#690005",
+                    "on-primary-container": "#554300",
+                    "surface-container-lowest": "#0b0c1f",
+                    "tertiary-fixed": "#eedbff",
+                    "on-secondary-container": "#b9afd8",
+                    "outline": "#99907c",
+                    "on-secondary": "#332c4d",
+                    "tertiary-container": "#c8a3f4",
+                    "background": "#111225",
+                    "on-primary-fixed-variant": "#574500",
+                    "primary-container": "#d4af37",
+                    "error-container": "#93000a",
+                    "tertiary": "#e0c3ff",
+                    "surface": "#111225",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#f2ca50",
+                    "on-primary-fixed": "#241a00",
+                    "on-background": "#e1e0fb",
+                    "surface-container-low": "#191a2d",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "1.5rem",
+                    "xl": "2rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-lg": "48px",
+                    "unit": "8px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "container-max": "1200px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Noto Serif KR"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "headline-xl": ["Noto Serif KR"],
+                    "headline-md": ["Noto Serif KR"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Noto Serif KR"],
+                    "body-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #111225;
+            overflow-x: hidden;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        .stardust-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #1a1b3a 0%, #111225 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .gold-gradient-btn {
+            background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+            color: #241a00;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .gold-gradient-btn:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .input-glow:focus {
+            outline: none;
+            border-color: #f2ca50;
+            box-shadow: 0 0 10px rgba(242, 202, 80, 0.2);
+        }
+
+        .mystical-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            color: #e1e0fb;
+            transition: all 0.3s ease;
+        }
+
+        .mystical-input::placeholder {
+            color: rgba(208, 197, 175, 0.5);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Enforce "dongle-dongle" style */
+        .rounded-dongle {
+            border-radius: 1.5rem !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+<!-- Stardust Background -->
+<div class="stardust-bg" id="stardust"></div>
+<main class="relative z-10 w-full max-w-md mx-auto">
+<div class="glass-card rounded-xl p-8 md:p-10 flex flex-col items-center">
+<!-- Logo/Identity Area -->
+<div class="mb-stack-lg text-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-2" style="font-variation-settings: 'FILL' 1;">
+                    cloudy_snowing
+                </span>
+<h1 class="font-headline-lg text-headline-lg text-primary-fixed mb-2">클라우드 타로</h1>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">구름 너머 당신의 운명을 비추는 신비로운 여정</p>
+</div>
+<!-- Sign Up Form -->
+<form class="w-full space-y-stack-md" onsubmit="return false;">
+<!-- Nickname Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">person</span>
+                        NICKNAME
+                    </label>
+<input class="mystical-input input-glow w-full px-4 py-3 rounded-dongle font-body-md text-body-md" placeholder="사용하실 닉네임을 입력하세요" type="text"/>
+</div>
+<!-- Email Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">mail</span>
+                        EMAIL
+                    </label>
+<input class="mystical-input input-glow w-full px-4 py-3 rounded-dongle font-body-md text-body-md" placeholder="example@tarot.com" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">lock</span>
+                        PASSWORD
+                    </label>
+<input class="mystical-input input-glow w-full px-4 py-3 rounded-dongle font-body-md text-body-md" placeholder="비밀번호를 입력하세요" type="password"/>
+</div>
+<!-- Password Confirmation Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                        CONFIRM PASSWORD
+                    </label>
+<input class="mystical-input input-glow w-full px-4 py-3 rounded-dongle font-body-md text-body-md" placeholder="비밀번호를 다시 한번 입력하세요" type="password"/>
+</div>
+<!-- Terms/Privacy Consent (Micro-interaction) -->
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 rounded-sm border-primary/30 bg-surface-container text-primary focus:ring-primary/50" id="terms" type="checkbox"/>
+<label class="font-label-sm text-label-sm text-on-surface-variant opacity-70 leading-relaxed cursor-pointer" for="terms">
+                        가입 시 클라우드 타로 <span class="text-primary underline">이용약관</span> 및 <span class="text-primary underline">개인정보처리방침</span>에 동의하게 됩니다.
+                    </label>
+</div>
+<!-- Sign Up Button -->
+<button class="gold-gradient-btn w-full py-4 rounded-full font-headline-md text-headline-md uppercase font-bold tracking-widest mt-stack-md" type="submit">
+                    회원가입
+                </button>
+</form>
+<!-- Secondary Action -->
+<div class="mt-stack-lg flex flex-col items-center gap-stack-sm">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    로그인으로 돌아가기
+                </a>
+</div>
+</div>
+<!-- Visual Decoration: Floating Moon Phases -->
+<div class="absolute -top-12 -right-12 w-24 h-24 blur-3xl bg-primary/20 rounded-full animate-pulse"></div>
+<div class="absolute -bottom-12 -left-12 w-32 h-32 blur-3xl bg-tertiary/10 rounded-full animate-pulse"></div>
+</main>
+<footer class="relative z-10 mt-stack-lg pb-8 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-50">
+            © 2024 클라우드 타로. All rights reserved.
+        </p>
+</footer>
+<script>
+        // Generate Stardust Particles
+        const container = document.getElementById('stardust');
+        const starCount = 100;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            const size = Math.random() * 2 + 1;
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const duration = Math.random() * 3 + 2;
+            const delay = Math.random() * 5;
+
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${x}%`;
+            star.style.top = `${y}%`;
+            star.style.setProperty('--duration', `${duration}s`);
+            star.style.animationDelay = `${delay}s`;
+
+            container.appendChild(star);
+        }
+
+        // Add subtle mouse tracking glow
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            // Create a subtle glow that follows the cursor
+            const body = document.body;
+            body.style.backgroundImage = `radial-gradient(circle at ${mouseX}px ${mouseY}px, rgba(212, 175, 55, 0.05) 0%, transparent 40%)`;
+        });
+    </script>
+</body></html>

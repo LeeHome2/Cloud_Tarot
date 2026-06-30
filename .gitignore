@@ -1,0 +1,18 @@
+# 환경변수(비밀값) — 예시만 커밋
+.env
+*.env
+!.env.example
+
+# Stitch 원본 압축본(폴더로 이미 포함됨)
+stitch_ai.zip
+
+# OS / 에디터 junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# 의존성
+node_modules/
+vendor/

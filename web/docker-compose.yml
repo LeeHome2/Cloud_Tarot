@@ -1,0 +1,45 @@
+# 클라우드 타로 — 웹(Apache+PHP) + MySQL
+# ※ LiteLLM은 수업 방식대로 별도 docker-compose로 띄움(litellm + postgres).
+#    이 compose의 web 컨테이너가 LITELLM_BASE 로 그 LiteLLM에 접속.
+#    같은 호스트면 LITELLM_BASE=http://[서버IP]:9000 으로 지정.
+
+services:
+  web:
+    build: .
+    container_name: taro-web
+    ports:
+      - "80:80"
+    environment:
+      USE_MOCK: "false"
+      APP_DEBUG: "0"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: cloud_taro
+      DB_USER: taro
+      DB_PASS: ${DB_PASS:-changeme}
+      LITELLM_BASE: ${LITELLM_BASE:-http://host.docker.internal:9000}
+      LITELLM_KEY: ${LITELLM_KEY}
+      LITELLM_MODEL: ${LITELLM_MODEL:-HCX-005}
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # 로컬 개발용 MySQL. 운영은 네이버 클라우드 MySQL 사용 시 이 서비스 제거하고
+  # web 의 DB_HOST 를 네이버 클라우드 주소로 변경.
+  db:
+    image: mysql:8.0
+    container_name: taro-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-rootpw}
+      MYSQL_DATABASE: cloud_taro
+      MYSQL_USER: taro
+      MYSQL_PASSWORD: ${DB_PASS:-changeme}
+    ports:
+      - "3306:3306"
+    volumes:
+      - taro-db-data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    restart: unless-stopped
+
+volumes:
+  taro-db-data:

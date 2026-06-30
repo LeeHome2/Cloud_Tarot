@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>클라우드 타로 — 당신의 운명을 비추는 별빛</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- 공통 폰트: 헤드라인 Noto Serif KR / 본문 Be Vietnam Pro (CJK는 Noto Sans KR) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<!-- ===== Tailwind 디자인 토큰 (DESIGN.md 기준, 전 화면 공통) ===== -->
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#d0c5af", "on-tertiary-fixed": "#2a0251",
+          "primary-fixed": "#ffe088", "secondary-fixed-dim": "#cbc1eb",
+          "on-secondary-fixed": "#1d1636", "surface-container": "#1d1e32",
+          "surface-variant": "#323348", "secondary": "#cbc1eb",
+          "inverse-on-surface": "#2e2f43", "secondary-container": "#494265",
+          "on-tertiary-container": "#56357d", "tertiary-fixed-dim": "#dab9ff",
+          "on-surface": "#e1e0fb", "primary-fixed-dim": "#e9c349",
+          "surface-bright": "#37374d", "on-tertiary-fixed-variant": "#57367f",
+          "on-primary": "#3c2f00", "inverse-surface": "#e1e0fb",
+          "surface-dim": "#111225", "surface-container-highest": "#323348",
+          "on-tertiary": "#401e67", "outline-variant": "#4d4635",
+          "on-secondary-fixed-variant": "#494265", "surface-tint": "#e9c349",
+          "surface-container-high": "#27283d", "secondary-fixed": "#e7deff",
+          "inverse-primary": "#735c00", "on-error": "#690005",
+          "on-primary-container": "#554300", "surface-container-lowest": "#0b0c1f",
+          "tertiary-fixed": "#eedbff", "on-secondary-container": "#b9afd8",
+          "outline": "#99907c", "on-secondary": "#332c4d",
+          "tertiary-container": "#c8a3f4", "background": "#111225",
+          "on-primary-fixed-variant": "#574500", "primary-container": "#d4af37",
+          "error-container": "#93000a", "tertiary": "#e0c3ff",
+          "surface": "#111225", "on-error-container": "#ffdad6",
+          "primary": "#f2ca50", "on-primary-fixed": "#241a00",
+          "on-background": "#e1e0fb", "surface-container-low": "#191a2d",
+          "error": "#ffb4ab"
+        },
+        borderRadius: { "DEFAULT": "0.75rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        spacing: {
+          "gutter": "24px", "stack-lg": "48px", "unit": "8px", "stack-md": "24px",
+          "stack-sm": "12px", "container-max": "1200px", "margin-mobile": "20px"
+        },
+        fontFamily: {
+          "headline": ["Noto Serif KR", "serif"],
+          "body": ["Be Vietnam Pro", "Noto Sans KR", "sans-serif"]
+        },
+        fontSize: {
+          "headline-xl": ["48px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "headline-lg": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+          "headline-md": ["24px", { lineHeight: "1.4", fontWeight: "500" }],
+          "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+          "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+          "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.1em", fontWeight: "600" }]
+        }
+      }
+    }
+  }
+</script>
+
+<!-- ===== 공통 스타일 ===== -->
+<style>
+  body { background-color: #111225; color: #e1e0fb; overflow-x: hidden; font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif; }
+  .font-headline { font-family: 'Noto Serif KR', serif; }
+
+  /* 배경 별가루 */
+  .stardust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;
+    background: radial-gradient(circle at center, transparent 0%, #111225 100%); }
+
+  /* 글래스 카드 */
+  .glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px);
+    border: 1px solid rgba(212,175,55,0.2); transition: all .5s cubic-bezier(.4,0,.2,1); }
+  .glass-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(212,175,55,0.6);
+    box-shadow: 0 0 30px rgba(212,175,55,0.15); transform: translateY(-8px); }
+
+  /* 골드 그라데이션 텍스트 / 버튼 */
+  .gold-gradient-text { background: linear-gradient(135deg,#f2ca50 0%,#ffe088 50%,#d4af37 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .btn-gold { background: linear-gradient(135deg,#d4af37 0%,#f2ca50 100%); color: #241a00; transition: all .3s ease; }
+  .btn-gold:hover { box-shadow: 0 0 20px rgba(212,175,55,0.6); transform: scale(1.02); }
+  .btn-gold:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+
+  /* 타로 카드 flip */
+  .tarot-card { perspective: 1000px; cursor: pointer; }
+  .tarot-inner { position: relative; width: 100%; height: 100%; transition: transform .8s; transform-style: preserve-3d; }
+  .tarot-card.flipped .tarot-inner { transform: rotateY(180deg); }
+  .tarot-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1rem; overflow: hidden; }
+  .tarot-back { transform: rotateY(180deg); }
+
+  /* 기록 카드 미니 타로 이미지 */
+  .tarot-mini-card { aspect-ratio: 2/3; background-size: cover; background-position: center;
+    border-radius: .5rem; border: 1px solid rgba(212,175,55,0.3); }
+
+  /* 문페이즈 로딩 */
+  @keyframes moon-pulse { 0%,100% { opacity:.3; transform: scale(.95);} 50% { opacity:1; transform: scale(1.05);} }
+  .moon-loader { animation: moon-pulse 1.6s ease-in-out infinite; }
+
+  [data-view] { display: none; }
+  [data-view].active { display: block; }
+</style>
+</head>
+
+<body class="text-body-md antialiased">
+<div class="stardust" id="stardust-canvas"></div>
+
+<!-- ===== 공통 헤더 ===== -->
+<header id="site-header" class="bg-surface/30 backdrop-blur-xl sticky top-0 z-50 border-b border-primary/30 shadow-[0_0_15px_rgba(212,175,55,0.1)] transition-all duration-300">
+  <div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+    <a href="#/home" class="font-headline text-headline-lg text-primary-fixed flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings:'FILL' 1;">cloud_queue</span>
+      클라우드 타로
+    </a>
+    <nav class="hidden md:flex items-center gap-8" id="main-nav">
+      <a data-nav="/daily"   class="nav-link text-on-surface-variant hover:text-primary transition-colors font-headline text-body-md" href="#/daily">오늘의 타로</a>
+      <a data-nav="/topic"   class="nav-link text-on-surface-variant hover:text-primary transition-colors font-headline text-body-md" href="#/topic">주제별 타로</a>
+      <a data-nav="/history" class="nav-link text-on-surface-variant hover:text-primary transition-colors font-headline text-body-md" href="#/history">상담 기록</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <span id="user-greeting" class="hidden md:inline text-on-surface-variant text-sm"></span>
+      <button id="auth-btn" class="hover:bg-primary/10 rounded-xl px-3 py-2 transition-all text-primary text-sm flex items-center gap-1">
+        <span class="material-symbols-outlined text-primary text-xl">login</span>
+        <span id="auth-btn-label">로그인</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="relative z-10 min-h-screen">
+
+  <!-- ============ 로그인 ============ -->
+  <section data-view="login" class="max-w-md mx-auto px-margin-mobile py-stack-lg">
+    <div class="glass-card rounded-xl p-8">
+      <div class="text-center mb-stack-md">
+        <span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings:'FILL' 1;">cloud_queue</span>
+        <h1 class="font-headline text-headline-lg mt-2">클라우드 타로</h1>
+        <p class="text-on-surface-variant text-sm mt-1">당신의 운명을 비추는 별빛 속으로</p>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">아이디</label>
+          <input name="username" type="text" required placeholder="아이디를 입력하세요"
+            class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+        </div>
+        <div>
+          <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">비밀번호</label>
+          <input name="password" type="password" required placeholder="비밀번호를 입력하세요"
+            class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+        </div>
+        <p data-error class="text-error text-sm hidden"></p>
+        <button type="submit" class="btn-gold w-full py-3 rounded-full font-bold uppercase tracking-widest">로그인</button>
+      </form>
+      <div class="text-center mt-stack-md">
+        <a href="#/signup" class="text-on-surface-variant hover:text-primary text-sm transition-colors">회원가입으로 이동 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 회원가입 ============ -->
+  <section data-view="signup" class="max-w-md mx-auto px-margin-mobile py-stack-lg">
+    <div class="glass-card rounded-xl p-8">
+      <div class="text-center mb-stack-md">
+        <span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings:'FILL' 1;">cloud_queue</span>
+        <h1 class="font-headline text-headline-lg mt-2">회원가입</h1>
+        <p class="text-on-surface-variant text-sm mt-1">구름 너머 당신의 별빛을 비추는 신비로운 여정</p>
+      </div>
+      <form id="signup-form" class="space-y-4">
+        <div>
+          <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">이름</label>
+          <input name="name" type="text" required placeholder="이름을 입력하세요"
+            class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+        </div>
+        <div>
+          <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">아이디</label>
+          <input name="username" type="text" required placeholder="아이디를 입력하세요"
+            class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+        </div>
+        <div>
+          <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">비밀번호</label>
+          <input name="password" type="password" required placeholder="비밀번호를 입력하세요"
+            class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+        </div>
+        <p data-error class="text-error text-sm hidden"></p>
+        <button type="submit" class="btn-gold w-full py-3 rounded-full font-bold uppercase tracking-widest">회원가입</button>
+      </form>
+      <div class="text-center mt-stack-md">
+        <a href="#/login" class="text-on-surface-variant hover:text-primary text-sm transition-colors">← 로그인으로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 홈 ============ -->
+  <section data-view="home">
+    <section class="max-w-container-max mx-auto px-gutter py-stack-lg flex flex-col items-center text-center">
+      <div class="space-y-4 mb-stack-lg">
+        <h1 class="font-headline text-headline-xl text-on-surface">
+          안녕하세요, <span class="gold-gradient-text" id="home-username">여행자</span>님
+        </h1>
+        <p class="font-headline text-headline-md text-on-surface-variant">오늘 어떤 타로를 확인해볼까요?</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md w-full max-w-5xl">
+        <!-- 오늘의 타로 -->
+        <a href="#/daily" class="glass-card rounded-xl p-stack-md relative overflow-hidden group cursor-pointer h-[420px] flex flex-col justify-end text-left">
+          <div class="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 bg-cover bg-center"
+            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuClKqJXx5yJQ7W6p7NT74W5QhSPF0EH8ccyDK46deJMj0CflJOA5n6wFphqgB5Ysp-sF_fg4du-QuzhLfSgokkvP-9wyuY5x8dxglqC_0Yd-Dt4T5OzATv2a6mGi6zJJjd6YuAzSpvotwJDqi8EZVVL_9UWa3Si1guZWGLBHD2C_qk2021q494LguYNpEOnzPclUn7rJfEJ34_R-YkhONCYkijYrJ8A4Nfw1Y-TAtoU3tG7iSdi1S9m2yn25An-_yjXJN4AG3WYavQl')"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent"></div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">shutter_speed</span>
+              <span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">DAILY READING</span>
+            </div>
+            <h3 class="font-headline text-headline-lg text-on-surface">오늘의 타로</h3>
+            <p class="text-on-surface-variant opacity-80">하루에 한 번, 나만의 오늘 운세 확인</p>
+            <div class="pt-4">
+              <span class="btn-gold px-8 py-3 rounded-full font-label-sm text-label-sm tracking-widest inline-flex items-center gap-2">
+                확인하기 <span class="material-symbols-outlined">arrow_right_alt</span>
+              </span>
+            </div>
+          </div>
+        </a>
+        <!-- 주제별 타로 -->
+        <a href="#/topic" class="glass-card rounded-xl p-stack-md relative overflow-hidden group cursor-pointer h-[420px] flex flex-col justify-end text-left">
+          <div class="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 bg-cover bg-center"
+            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmM3B1vH0w9BctjbeRDSsjG1WetFQTra37jOcQcRjcxHIv3pgCMBYuGfdswoaErJ_QdtbbRr6ysVJXnIIYp17ImxHy3BY1ZVeNs_PtGSLFxfyUK83GZRFDDMVZPssatVT2kVNwx4dYlLH9AqNujI_EQSIiNHSq50h7159HMr9qqUrRUjArQA77RISUBl0095Q-5oG1hTdH0X0eKcjMuOjPyjE5Yad9sc1pbIPxaln8FNCpP49GdLIEOBZqhqWgCh3fkjM9i_aaH-dV')"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent"></div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">explore</span>
+              <span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">TOPIC READING</span>
+            </div>
+            <h3 class="font-headline text-headline-lg text-on-surface">주제별 타로</h3>
+            <p class="text-on-surface-variant opacity-80">연애, 학업, 취업, 인간관계 등 고민별 상담</p>
+            <div class="pt-4 flex flex-wrap gap-2">
+              <span class="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full text-[10px] text-primary-fixed uppercase tracking-tighter">Love</span>
+              <span class="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full text-[10px] text-primary-fixed uppercase tracking-tighter">Career</span>
+              <span class="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full text-[10px] text-primary-fixed uppercase tracking-tighter">Health</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+    <!-- 소개 3개 -->
+    <section class="max-w-container-max mx-auto px-gutter py-stack-lg border-t border-primary/10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass-card p-6 rounded-xl text-center flex flex-col items-center">
+          <span class="material-symbols-outlined text-primary text-4xl mb-4">nights_stay</span>
+          <h4 class="font-headline text-headline-md mb-2">심야의 지혜</h4>
+          <p class="text-on-surface-variant text-sm">밤 11시부터 새벽 3시까지,<br/>더욱 깊은 통찰을 얻으세요.</p>
+        </div>
+        <div class="glass-card p-6 rounded-xl text-center flex flex-col items-center">
+          <span class="material-symbols-outlined text-primary text-4xl mb-4">history_edu</span>
+          <h4 class="font-headline text-headline-md mb-2">기록된 운명</h4>
+          <p class="text-on-surface-variant text-sm">지난 상담 기록을 통해<br/>삶의 흐름을 파악해보세요.</p>
+        </div>
+        <div class="glass-card p-6 rounded-xl text-center flex flex-col items-center">
+          <span class="material-symbols-outlined text-primary text-4xl mb-4">diamond</span>
+          <h4 class="font-headline text-headline-md mb-2">특별한 안내</h4>
+          <p class="text-on-surface-variant text-sm">당신만을 위한 수호 카드를<br/>매주 새롭게 발견하세요.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ 오늘의 타로 ============ -->
+  <section data-view="daily" class="max-w-container-max mx-auto px-gutter py-stack-lg min-h-screen">
+    <header class="text-center mb-stack-lg">
+      <h1 class="font-headline text-headline-xl gold-gradient-text mb-3">오늘의 타로</h1>
+      <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        오늘 하루의 흐름을 카드 3장으로 확인해보세요.<br class="hidden md:block"/>
+        우주의 기운이 당신에게 전하는 메시지를 읽어드립니다.
+      </p>
+    </header>
+
+    <!-- 1단계: 카드 뽑기 전 -->
+    <div id="daily-intro" class="flex flex-col items-center gap-stack-md py-stack-md">
+      <div class="flex gap-4">
+        <!-- 카드 뒷면 3장 (장식) -->
+        <div class="w-24 h-36 rounded-lg bg-surface-container border border-primary/30 flex items-center justify-center -rotate-6">
+          <span class="material-symbols-outlined text-primary/40 text-4xl">auto_awesome</span></div>
+        <div class="w-24 h-36 rounded-lg bg-surface-container border border-primary/40 flex items-center justify-center scale-110 z-10">
+          <span class="material-symbols-outlined text-primary/60 text-4xl">auto_awesome</span></div>
+        <div class="w-24 h-36 rounded-lg bg-surface-container border border-primary/30 flex items-center justify-center rotate-6">
+          <span class="material-symbols-outlined text-primary/40 text-4xl">auto_awesome</span></div>
+      </div>
+      <button id="daily-draw-btn" class="btn-gold px-10 py-4 rounded-full font-bold text-lg">오늘의 카드 뽑기</button>
+    </div>
+
+    <!-- 2단계: 로딩 (문페이즈) -->
+    <div id="daily-loading" class="hidden flex-col items-center gap-4 py-stack-lg">
+      <span class="material-symbols-outlined text-primary text-6xl moon-loader" style="font-variation-settings:'FILL' 1;">dark_mode</span>
+      <p class="text-on-surface-variant">우주의 기운을 모으는 중입니다...</p>
+    </div>
+
+    <!-- 3단계: 결과 -->
+    <div id="daily-result" class="hidden">
+      <div class="flex justify-center gap-gutter flex-wrap mb-stack-lg" id="daily-cards"></div>
+      <div class="glass-card rounded-xl p-stack-md max-w-3xl mx-auto border-l-4 border-primary">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-primary">auto_stories</span>
+          <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">오늘의 해석</span>
+        </div>
+        <p id="daily-interpretation" class="font-body text-body-lg text-on-surface leading-relaxed whitespace-pre-line"></p>
+      </div>
+      <div class="text-center mt-stack-md flex justify-center gap-4">
+        <button id="daily-again" class="border border-primary/40 text-primary px-6 py-3 rounded-full hover:bg-primary/10 transition-colors">다시 뽑기</button>
+        <a href="#/history" class="btn-gold px-6 py-3 rounded-full font-bold">상담 기록 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 주제별 타로 (신규) ============ -->
+  <section data-view="topic" class="max-w-container-max mx-auto px-gutter py-stack-lg min-h-screen">
+    <header class="text-center mb-stack-lg">
+      <h1 class="font-headline text-headline-xl gold-gradient-text mb-3">주제별 타로</h1>
+      <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        고민의 주제를 선택하고 질문을 들려주세요.<br class="hidden md:block"/>
+        구름이 당신만을 위한 맞춤 해석을 전합니다.
+      </p>
+    </header>
+
+    <!-- 입력 단계 -->
+    <div id="topic-form-wrap" class="max-w-2xl mx-auto">
+      <!-- 주제 선택 -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-stack-md" id="topic-choices">
+        <button data-topic="love"   class="topic-chip glass-card rounded-xl p-5 flex flex-col items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">favorite</span><span>연애운</span></button>
+        <button data-topic="career" class="topic-chip glass-card rounded-xl p-5 flex flex-col items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">work</span><span>취업·진로</span></button>
+        <button data-topic="study"  class="topic-chip glass-card rounded-xl p-5 flex flex-col items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">school</span><span>학업운</span></button>
+        <button data-topic="money"  class="topic-chip glass-card rounded-xl p-5 flex flex-col items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">payments</span><span>금전운</span></button>
+        <button data-topic="health" class="topic-chip glass-card rounded-xl p-5 flex flex-col items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">spa</span><span>건강운</span></button>
+        <button data-topic="relationship" class="topic-chip glass-card rounded-xl p-5 flex flex-col items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">groups</span><span>인간관계</span></button>
+      </div>
+      <!-- 질문 입력 -->
+      <div class="glass-card rounded-xl p-stack-md">
+        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">당신의 질문</label>
+        <textarea id="topic-question" rows="3" placeholder="예) 그 사람과의 관계는 앞으로 어떻게 흘러갈까요?"
+          class="mt-2 w-full bg-surface-container/60 border border-outline/30 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0 resize-none"></textarea>
+        <p data-error class="text-error text-sm hidden mt-2"></p>
+        <button id="topic-draw-btn" class="btn-gold w-full mt-4 py-3 rounded-full font-bold" disabled>주제를 먼저 선택하세요</button>
+      </div>
+    </div>
+
+    <!-- 로딩 -->
+    <div id="topic-loading" class="hidden flex-col items-center gap-4 py-stack-lg">
+      <span class="material-symbols-outlined text-primary text-6xl moon-loader" style="font-variation-settings:'FILL' 1;">dark_mode</span>
+      <p class="text-on-surface-variant">카드에 질문을 전하는 중입니다...</p>
+    </div>
+
+    <!-- 결과 -->
+    <div id="topic-result" class="hidden">
+      <div class="flex justify-center gap-gutter flex-wrap mb-stack-lg" id="topic-cards"></div>
+      <div class="glass-card rounded-xl p-stack-md max-w-3xl mx-auto border-l-4 border-tertiary">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-tertiary">auto_stories</span>
+          <span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest" id="topic-result-label">해석</span>
+        </div>
+        <p class="text-on-surface-variant text-sm mb-3" id="topic-result-question"></p>
+        <p id="topic-interpretation" class="font-body text-body-lg text-on-surface leading-relaxed whitespace-pre-line"></p>
+      </div>
+      <div class="text-center mt-stack-md flex justify-center gap-4">
+        <button id="topic-again" class="border border-primary/40 text-primary px-6 py-3 rounded-full hover:bg-primary/10 transition-colors">새 질문하기</button>
+        <a href="#/history" class="btn-gold px-6 py-3 rounded-full font-bold">상담 기록 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 상담 기록 ============ -->
+  <section data-view="history" class="max-w-container-max mx-auto px-gutter py-stack-lg min-h-screen">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-stack-md gap-stack-sm">
+      <div>
+        <h1 class="font-headline text-headline-xl gold-gradient-text mb-2">상담 기록</h1>
+        <p class="text-on-surface-variant max-w-xl">당신의 운명이 머물다 간 흔적들을 살펴보세요. 과거의 조언이 현재의 길이 될 수 있습니다.</p>
+      </div>
+      <div class="flex bg-surface-container-low p-1.5 rounded-2xl glass-card border-primary/10" id="history-filter">
+        <button data-filter="all"   class="px-6 py-2 rounded-xl font-label-sm text-label-sm transition-all bg-primary-container text-on-primary-container shadow-lg">전체 보기</button>
+        <button data-filter="daily" class="px-6 py-2 rounded-xl font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary">오늘의 타로</button>
+        <button data-filter="topic" class="px-6 py-2 rounded-xl font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary">주제별 타로</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-md" id="history-grid"></div>
+
+    <!-- 빈 상태 -->
+    <div id="history-empty" class="hidden flex-col items-center justify-center py-24 text-center">
+      <div class="w-24 h-24 mb-6 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+        <span class="material-symbols-outlined text-primary text-5xl opacity-50">auto_awesome</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-on-surface mb-2">아직 상담 기록이 없습니다.</h2>
+      <p class="text-on-surface-variant mb-stack-md max-w-sm">새로운 타로 상담을 시작하여 당신의 운명을 확인하고 기록해보세요.</p>
+      <a href="#/daily" class="btn-gold px-8 py-3 rounded-full font-bold uppercase tracking-widest">상담 시작하기</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- 상세 모달 -->
+<div id="detail-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/70 backdrop-blur-lg p-4">
+  <div class="glass-card rounded-xl max-w-2xl w-full p-stack-md max-h-[85vh] overflow-y-auto relative">
+    <button id="detail-close" class="absolute top-4 right-4 text-on-surface-variant hover:text-primary">
+      <span class="material-symbols-outlined">close</span></button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<!-- ===== 공통 푸터 ===== -->
+<footer class="bg-surface-container-lowest mt-stack-lg border-t border-primary/20">
+  <div class="flex flex-col items-center gap-unit py-stack-md w-full max-w-container-max mx-auto px-gutter text-center">
+    <div class="font-headline text-headline-md text-primary mb-2 flex items-center gap-2">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">cloud</span>클라우드 타로
+    </div>
+    <p class="font-label-sm text-label-sm text-primary-fixed-dim max-w-md">© 2024 클라우드 타로. 길을 찾는 영혼들을 위한 신비로운 안내서.</p>
+    <div class="flex gap-6 mt-4">
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">Privacy Policy</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">Terms of Service</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">Contact Us</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
