@@ -11,10 +11,7 @@ $list = get_readings($filter);
 function mini_cards_html($cardsStr) {
     $out = '';
     foreach (array_filter(array_map('trim', explode(',', $cardsStr))) as $n) {
-        $ko = htmlspecialchars(card_ko($n));
-        $out .= '<div class="w-14 h-20 rounded-lg bg-surface-container border border-primary/30 flex flex-col items-center justify-center gap-1">'
-              . '<span class="material-symbols-outlined text-primary/70 text-base">auto_awesome</span>'
-              . '<span class="text-[9px] text-on-surface-variant text-center px-1">' . $ko . '</span></div>';
+        $out .= card_mini_html($n);   // 실제 카드 이미지 썸네일
     }
     return $out;
 }

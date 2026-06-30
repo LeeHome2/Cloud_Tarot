@@ -59,21 +59,7 @@ include __DIR__ . '/includes/header.php';
   <?php else: ?>
     <!-- 결과 -->
     <div class="flex justify-center gap-gutter flex-wrap mb-stack-lg">
-      <?php foreach ($cards as $c): ?>
-        <div class="tarot-card preflip w-28 h-44">
-          <div class="tarot-inner">
-            <div class="tarot-face bg-surface-container border border-primary/40 flex items-center justify-center">
-              <span class="material-symbols-outlined text-primary/60 text-4xl">auto_awesome</span>
-            </div>
-            <div class="tarot-face tarot-back bg-gradient-to-b from-surface-container-high to-surface-container border border-primary/60 flex flex-col items-center justify-center gap-2 p-2"
-                 style="box-shadow:0 0 20px rgba(212,175,55,0.4)">
-              <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings:'FILL' 1;">star</span>
-              <span class="text-primary font-headline text-center text-sm"><?= htmlspecialchars(card_ko($c)) ?></span>
-              <span class="text-on-surface-variant text-[10px] uppercase tracking-wider text-center"><?= htmlspecialchars($c) ?></span>
-            </div>
-          </div>
-        </div>
-      <?php endforeach; ?>
+      <?php foreach ($cards as $c) echo card_html($c); ?>
     </div>
     <div class="glass-card rounded-xl p-stack-md max-w-3xl mx-auto border-l-4 border-primary">
       <div class="flex items-center gap-2 mb-3">

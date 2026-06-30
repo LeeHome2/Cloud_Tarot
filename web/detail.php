@@ -37,10 +37,9 @@ include __DIR__ . '/includes/header.php';
 
       <div class="flex gap-3 justify-center mb-stack-md flex-wrap">
         <?php foreach (array_filter(array_map('trim', explode(',', $r['cards']))) as $c): ?>
-          <div class="w-20 h-28 rounded-lg bg-gradient-to-b from-surface-container-high to-surface-container border border-primary/50 flex flex-col items-center justify-center gap-1 p-2"
-               style="box-shadow:0 0 15px rgba(212,175,55,0.25)">
-            <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1;">star</span>
-            <span class="text-primary font-headline text-center text-xs"><?= htmlspecialchars(card_ko($c)) ?></span>
+          <div class="text-center">
+            <?= card_mini_html($c, 'w-24 h-36') ?>
+            <div class="text-primary font-headline text-xs mt-1"><?= htmlspecialchars(card_ko($c)) ?></div>
           </div>
         <?php endforeach; ?>
       </div>

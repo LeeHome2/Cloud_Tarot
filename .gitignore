@@ -6,6 +6,10 @@
 # Stitch 원본 압축본(폴더로 이미 포함됨)
 stitch_ai.zip
 
+# 타로 이미지 원본(앱에는 web/images/tarot 로 복사됨 → 원본/zip 중복 제외)
+타로카드 이미지/
+타로카드 이미지.zip
+
 # OS / 에디터 junk
 .DS_Store
 Thumbs.db
