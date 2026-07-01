@@ -75,7 +75,7 @@ function nav_cls($key, $active) {
     </nav>
     <div class="flex items-center gap-3">
       <?php if ($me): ?>
-        <span class="hidden md:inline text-on-surface-variant text-sm"><?= htmlspecialchars($me['name']) ?>님</span>
+        <a href="mypage.php" class="hidden md:inline text-on-surface-variant hover:text-primary text-sm transition-colors"><?= htmlspecialchars($me['name']) ?>님</a>
         <a href="logout.php" class="hover:bg-primary/10 rounded-xl px-3 py-2 transition-all text-primary text-sm flex items-center gap-1">
           <span class="material-symbols-outlined text-primary text-xl">logout</span><span>로그아웃</span></a>
       <?php else: ?>

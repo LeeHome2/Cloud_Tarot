@@ -61,11 +61,11 @@ include __DIR__ . '/includes/header.php';
       <h4 class="font-headline text-headline-md mb-2">심야의 지혜</h4>
       <p class="text-on-surface-variant text-sm">밤 11시부터 새벽 3시까지,<br/>더욱 깊은 통찰을 얻으세요.</p>
     </div>
-    <div class="glass-card p-6 rounded-xl text-center flex flex-col items-center">
+    <a href="history.php" class="glass-card p-6 rounded-xl text-center flex flex-col items-center">
       <span class="material-symbols-outlined text-primary text-4xl mb-4">history_edu</span>
       <h4 class="font-headline text-headline-md mb-2">기록된 운명</h4>
       <p class="text-on-surface-variant text-sm">지난 상담 기록을 통해<br/>삶의 흐름을 파악해보세요.</p>
-    </div>
+    </a>
     <div class="glass-card p-6 rounded-xl text-center flex flex-col items-center">
       <span class="material-symbols-outlined text-primary text-4xl mb-4">diamond</span>
       <h4 class="font-headline text-headline-md mb-2">특별한 안내</h4>

@@ -43,14 +43,14 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div>
         <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">생년월일</label>
-        <input name="birth_date" type="date" placeholder="YYYY-MM-DD"
+        <input name="birth_date" type="date" required placeholder="YYYY-MM-DD" min="1900-01-01" max="2100-12-31"
           class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
       </div>
       <div>
         <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">성별</label>
-        <select name="gender"
+        <select name="gender" required
           class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0">
-          <option value="">선택 안함</option>
+          <option value="" disabled selected>성별을 선택하세요</option>
           <option value="M">남성</option>
           <option value="F">여성</option>
           <option value="OTHER">기타</option>
