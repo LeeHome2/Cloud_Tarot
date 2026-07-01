@@ -136,7 +136,12 @@ function litellm_chat(array $messages) {
         return mock_interpretation($messages);
     }
     $url = rtrim(LITELLM_BASE, '/') . '/chat/completions';
-    $payload = json_encode(['model' => LITELLM_MODEL, 'messages' => $messages], JSON_UNESCAPED_UNICODE);
+    $payload_data = [
+        'model' => LITELLM_MODEL,
+        'messages' => $messages,
+        'guardrails' => ['tarot-admin-prompt-guard'],
+    ];
+    $payload = json_encode($payload_data, JSON_UNESCAPED_UNICODE);
 
     $ch = curl_init($url);
     curl_setopt_array($ch, [
