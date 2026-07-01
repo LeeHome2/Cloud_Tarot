@@ -12,16 +12,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($topic === '' || $question === '') {
         $error = '주제를 선택하고 질문을 입력해주세요.';
     } else {
-        try {
-            $cards = draw_cards(3);
-            $messages = [
-                ['role' => 'system', 'content' => tarot_system_prompt()],
-                ['role' => 'user',   'content' => topic_user_prompt($topic, $question, $cards)],
-            ];
-            $result = litellm_chat($messages);
-            save_reading('topic', $topic, $question, implode(', ', $cards), $result);
-        } catch (Throwable $e) {
-            $error = $e->getMessage();
+        $mismatch = topic_mismatch_message($topic, $question);
+        if ($mismatch !== null) {
+            $error = $mismatch;
+        } else {
+            try {
+                $cards = draw_cards(3);
+                $messages = [
+                    ['role' => 'system', 'content' => tarot_system_prompt()],
+                    ['role' => 'user',   'content' => topic_user_prompt($topic, $question, $cards)],
+                ];
+                $result = litellm_chat($messages);
+                save_reading('topic', $topic, $question, implode(', ', $cards), $result);
+            } catch (Throwable $e) {
+                $error = $e->getMessage();
+            }
         }
     }
 }
