@@ -4,7 +4,13 @@ if (is_logged_in()) { header('Location: index.php'); exit; }
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $r = do_signup($_POST['username'] ?? '', $_POST['password'] ?? '', $_POST['name'] ?? '');
+    $r = do_signup(
+        $_POST['username'] ?? '',
+        $_POST['password'] ?? '',
+        $_POST['name'] ?? '',
+        $_POST['birth_date'] ?? '',
+        $_POST['gender'] ?? ''
+    );
     if (is_array($r)) { header('Location: index.php'); exit; }
     $error = $r;
 }
@@ -34,6 +40,21 @@ include __DIR__ . '/includes/header.php';
         <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">비밀번호</label>
         <input name="password" type="password" required placeholder="비밀번호를 입력하세요"
           class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+      </div>
+      <div>
+        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">생년월일</label>
+        <input name="birth_date" type="date" placeholder="YYYY-MM-DD"
+          class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0"/>
+      </div>
+      <div>
+        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">성별</label>
+        <select name="gender"
+          class="mt-1 w-full bg-surface-container/60 border-0 border-b border-outline/40 rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-0">
+          <option value="">선택 안함</option>
+          <option value="M">남성</option>
+          <option value="F">여성</option>
+          <option value="OTHER">기타</option>
+        </select>
       </div>
       <?php if ($error): ?><p class="text-error text-sm"><?= htmlspecialchars($error) ?></p><?php endif; ?>
       <button type="submit" class="btn-gold w-full py-3 rounded-full font-bold uppercase tracking-widest">회원가입</button>

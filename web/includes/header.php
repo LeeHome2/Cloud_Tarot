@@ -82,6 +82,12 @@ function nav_cls($key, $active) {
         <a href="login.php" class="hover:bg-primary/10 rounded-xl px-3 py-2 transition-all text-primary text-sm flex items-center gap-1">
           <span class="material-symbols-outlined text-primary text-xl">login</span><span>로그인</span></a>
       <?php endif; ?>
+      <?php 
+        $server_id = getenv('SERVER_ID') ?: 'Server-1';
+      ?>
+      <span class="hidden md:inline text-xs px-2 py-1 rounded-full border border-primary/30 text-primary/60">
+        <?= htmlspecialchars($server_id) ?>
+      </span>
     </div>
   </div>
 </header>
