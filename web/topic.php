@@ -5,12 +5,15 @@ require_once __DIR__ . '/includes/litellm.php';
 require_once __DIR__ . '/includes/readings.php';
 
 $result = null; $cards = []; $error = '';
-$topic = $_POST['topic'] ?? '';
+$rawTopic = $_POST['topic'] ?? '';
+$topic = normalize_topic_code((string)$rawTopic) ?? '';
 $question = trim($_POST['question'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if ($topic === '' || $question === '') {
+    if ($rawTopic === '' || $question === '') {
         $error = '주제를 선택하고 질문을 입력해주세요.';
+    } elseif ($topic === '') {
+        $error = '지원하지 않는 타로 주제입니다.';
     } else {
         try {
             $cards = draw_cards(3);
@@ -19,16 +22,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ['role' => 'user',   'content' => topic_user_prompt($topic, $question, $cards)],
             ];
             $result = litellm_chat($messages);
-            save_reading('topic', $topic, $question, implode(', ', $cards), $result);
+            save_topic_reading($topic, $question, $cards, $result);
         } catch (Throwable $e) {
-            $error = $e->getMessage();
+            error_log('[topic.php] ' . $e->getMessage());
+            $error = '주제별 타로를 저장하는 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
         }
     }
 }
 
 $topics = [
-    'love' => ['favorite','연애운'], 'career' => ['work','취업·진로'], 'study' => ['school','학업운'],
-    'money' => ['payments','금전운'], 'health' => ['spa','건강운'], 'relationship' => ['groups','인간관계'],
+    'love' => ['favorite','연애'], 'career' => ['work','진로'], 'study' => ['school','학업'],
+    'money' => ['payments','금전'], 'health' => ['spa','건강'], 'relationship' => ['groups','인간관계'],
 ];
 $page_title = '클라우드 타로 - 주제별 타로';
 $active = 'topic';

@@ -5,7 +5,9 @@ require_once __DIR__ . '/includes/litellm.php';
 require_once __DIR__ . '/includes/readings.php';
 
 $id = (int)($_GET['id'] ?? 0);
-$r  = get_reading($id);
+$type = $_GET['type'] ?? '';
+$type = in_array($type, ['daily', 'topic'], true) ? $type : '';
+$r  = $type === '' ? get_reading($id) : get_reading($type, $id);
 
 $page_title = '클라우드 타로 - 상담 상세';
 $active = 'history';
@@ -36,7 +38,7 @@ include __DIR__ . '/includes/header.php';
       <h2 class="font-headline text-headline-lg text-on-surface mb-stack-md"><?= htmlspecialchars($title) ?></h2>
 
       <div class="flex gap-3 justify-center mb-stack-md flex-wrap">
-        <?php foreach (array_filter(array_map('trim', explode(',', $r['cards']))) as $c): ?>
+        <?php foreach (reading_cards($r) as $c): ?>
           <div class="text-center">
             <?= card_mini_html($c, 'w-24 h-36') ?>
             <div class="text-primary font-headline text-xs mt-1"><?= htmlspecialchars(card_ko($c)) ?></div>

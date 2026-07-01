@@ -16,13 +16,13 @@ web/                          ← Apache 웹루트
 │   ├── config.php            # .env 설정 (DB/LiteLLM)
 │   ├── db.php                # MySQL 연결(PDO)
 │   ├── auth.php              # 세션 인증 + 회원가입/로그인 처리
-│   ├── readings.php          # readings 테이블 INSERT/SELECT
+│   ├── readings.php          # daily_readings / topic_readings INSERT/SELECT
 │   ├── prompts.php           # 타로 해석 프롬프트(담당이 튜닝)
 │   ├── litellm.php           # LiteLLM 호출 + 카드 뽑기(+mock)
 │   ├── header.php / footer.php  # 공통 헤더/푸터(디자인·Tailwind config)
 ├── css/style.css             # 공통 커스텀 스타일
 ├── js/app.js                 # 별가루·카드 flip·주제선택 등 시각 인터랙션
-├── sql/schema.sql            # users / readings 테이블
+├── sql/schema.sql            # users / daily_readings / topic_readings 테이블
 ├── Dockerfile                # php:8.2-apache
 ├── docker-compose.yml        # web + mysql (LiteLLM은 별도)
 └── .env.example
@@ -61,11 +61,11 @@ LiteLLM은 **별도 컨테이너(프록시 서버)**로 띄웁니다 (수업 Lab
    LITELLM_KEY=sk-발급한_VirtualKey
    LITELLM_MODEL=HCX-005
    ```
-앱은 OpenAI 호환 `POST {LITELLM_BASE}/chat/completions` 로 해석을 생성합니다.
+앱은 OpenAI 호환 `POST {LITELLM_BASE}/v1/chat/completions` 로 해석을 생성합니다. `LITELLM_BASE`가 `/v1`로 끝나면 `/chat/completions`만 붙입니다.
 
 ## DB 준비
 ```bash
-mysql -u root -p < sql/schema.sql      # users / readings 생성
+mysql -u root -p < sql/schema.sql      # users / daily_readings / topic_readings 생성
 ```
 
 ## 보안 메모 (채점 항목)

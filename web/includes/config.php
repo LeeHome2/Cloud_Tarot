@@ -14,12 +14,14 @@ define('DB_PORT', env('DB_PORT', '3306'));
 define('DB_NAME', env('DB_NAME', 'cloud_taro'));
 define('DB_USER', env('DB_USER', 'taro'));
 define('DB_PASS', env('DB_PASS', ''));
+define('DB_CHARSET', env('DB_CHARSET', 'utf8mb4'));
 
 // ---- LiteLLM 프록시 (별도 컨테이너) ----
 // 예) docker-compose 내부: http://litellm:4000 / 외부: http://[공인IP]:9000
 define('LITELLM_BASE',  env('LITELLM_BASE', 'http://localhost:9000'));
 define('LITELLM_KEY',   env('LITELLM_KEY', ''));          // UI에서 발급한 Virtual Key
 define('LITELLM_MODEL', env('LITELLM_MODEL', 'HCX-005')); // CLOVA Studio 모델
+define('LITELLM_TIMEOUT', (int)env('LITELLM_TIMEOUT', '20'));
 
 // ---- 데모 모드 ----
 // true 이면 LiteLLM/DB 없이도 동작(임시 더미 해석). 연동 끝나면 false.

@@ -5,24 +5,30 @@ require_once __DIR__ . '/includes/litellm.php';
 require_once __DIR__ . '/includes/readings.php';
 
 $error = '';
-$reading = get_today_daily();   // 오늘 이미 본 운세(있으면 그걸 보여줌)
+$reading = get_today_daily();
 
-// 오늘 아직 안 뽑았고, 뽑기 요청이 오면 1회 생성·저장
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$reading) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $reading === null) {
     try {
         $cards = draw_cards(3);
         $messages = [
             ['role' => 'system', 'content' => tarot_system_prompt()],
-            ['role' => 'user',   'content' => daily_user_prompt($cards)],
+            ['role' => 'user', 'content' => daily_user_prompt($cards)],
         ];
-        $result = litellm_chat($messages);                                   // LiteLLM 호출
-        $id = save_reading('daily', null, null, implode(', ', $cards), $result); // MySQL 저장
-        $reading = get_reading($id) ?: [
-            'type' => 'daily', 'cards' => implode(', ', $cards),
-            'result' => $result, 'created_at' => date('Y-m-d H:i:s'),
+        $result = litellm_chat($messages);
+        $id = save_daily_reading($cards, $result);
+        $reading = get_reading('daily', $id) ?: [
+            'id' => $id,
+            'type' => 'daily',
+            'topic' => null,
+            'question' => null,
+            'reading_date' => date('Y-m-d'),
+            'cards' => $cards,
+            'result' => $result,
+            'created_at' => date('Y-m-d H:i:s'),
         ];
     } catch (Throwable $e) {
-        $error = $e->getMessage();
+        error_log('[daily.php] ' . $e->getMessage());
+        $error = '오늘의 타로를 저장하는 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
     }
 }
 
@@ -35,7 +41,7 @@ include __DIR__ . '/includes/header.php';
     <h1 class="font-headline text-headline-xl gold-gradient-text mb-3">오늘의 타로</h1>
     <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">
       오늘 하루의 흐름을 카드 3장으로 확인해보세요.<br class="hidden md:block"/>
-      우주의 기운이 당신에게 전하는 메시지를 읽어드립니다.
+      우주의 기운이 당신에게 필요한 메시지를 읽어드립니다.
     </p>
   </header>
 
@@ -46,7 +52,6 @@ include __DIR__ . '/includes/header.php';
   <?php endif; ?>
 
   <?php if ($reading === null): ?>
-    <!-- 아직 오늘 안 뽑음: 뽑기 화면 -->
     <div class="flex flex-col items-center gap-stack-md py-stack-md">
       <div class="flex gap-4">
         <div class="w-24 h-36 rounded-lg bg-surface-container border border-primary/30 flex items-center justify-center -rotate-6">
@@ -66,13 +71,14 @@ include __DIR__ . '/includes/header.php';
       </div>
     </div>
   <?php else:
-    $cards = array_filter(array_map('trim', explode(',', $reading['cards'])));
+    $cards = reading_cards($reading);
+    $dateValue = $reading['reading_date'] ?? $reading['created_at'] ?? date('Y-m-d');
+    $dateText = date('Y년 m월 d일', strtotime($dateValue));
   ?>
-    <!-- 오늘의 운세 (저장본) -->
     <div class="text-center mb-stack-md">
       <span class="inline-flex items-center gap-1 text-on-surface-variant text-sm">
         <span class="material-symbols-outlined text-primary text-base">check_circle</span>
-        <?= date('Y년 m월 d일', strtotime($reading['created_at'])) ?>의 운세
+        <?= htmlspecialchars($dateText) ?> 운세
       </span>
     </div>
     <div class="flex justify-center gap-gutter flex-wrap mb-stack-lg">

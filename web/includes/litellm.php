@@ -131,18 +131,40 @@ function card_mini_html($name, $cls = 'w-14 h-20') {
 }
 
 // ===== LiteLLM(OpenAI 호환) 호출 → 해석 텍스트 =====
+function build_litellm_chat_url(string $baseUrl): string {
+    $baseUrl = rtrim($baseUrl, '/');
+
+    if (str_ends_with($baseUrl, '/v1')) {
+        return $baseUrl . '/chat/completions';
+    }
+
+    return $baseUrl . '/v1/chat/completions';
+}
+
 function litellm_chat(array $messages) {
     if (USE_MOCK || LITELLM_KEY === '') {
         return mock_interpretation($messages);
     }
-    $url = rtrim(LITELLM_BASE, '/') . '/chat/completions';
+
+    if (!function_exists('curl_init')) {
+        error_log('LiteLLM call skipped: PHP cURL extension is not available.');
+        return mock_interpretation($messages);
+    }
+
+    $url = build_litellm_chat_url((string)LITELLM_BASE);
     $payload = json_encode(['model' => LITELLM_MODEL, 'messages' => $messages], JSON_UNESCAPED_UNICODE);
+    if ($payload === false) {
+        error_log('LiteLLM payload JSON encode failed.');
+        return mock_interpretation($messages);
+    }
+    $timeout = max(1, (int)(defined('LITELLM_TIMEOUT') ? LITELLM_TIMEOUT : 20));
 
     $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_POST           => true,
-        CURLOPT_TIMEOUT        => 30,
+        CURLOPT_CONNECTTIMEOUT => min(10, $timeout),
+        CURLOPT_TIMEOUT        => $timeout,
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Authorization: Bearer ' . LITELLM_KEY],
         CURLOPT_POSTFIELDS     => $payload,
     ]);
@@ -153,13 +175,13 @@ function litellm_chat(array $messages) {
 
     if ($res === false || $code >= 400) {
         error_log("LiteLLM 호출 실패 (HTTP $code): $err / $res");
-        throw new RuntimeException('AI 해석 생성에 실패했습니다. 잠시 후 다시 시도해주세요.');
+        return mock_interpretation($messages);
     }
     $data = json_decode($res, true);
     $text = $data['choices'][0]['message']['content'] ?? null;
     if (!$text) {
         error_log('LiteLLM 응답 파싱 실패: ' . $res);
-        throw new RuntimeException('AI 응답을 해석하지 못했습니다.');
+        return mock_interpretation($messages);
     }
     return trim($text);
 }

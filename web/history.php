@@ -8,9 +8,9 @@ $filter = $_GET['filter'] ?? 'all';
 if (!in_array($filter, ['all', 'daily', 'topic'], true)) $filter = 'all';
 $list = get_readings($filter);
 
-function mini_cards_html($cardsStr) {
+function mini_cards_html($cards) {
     $out = '';
-    foreach (array_filter(array_map('trim', explode(',', $cardsStr))) as $n) {
+    foreach (cards_to_array($cards) as $n) {
         $out .= card_mini_html($n);   // 실제 카드 이미지 썸네일
     }
     return $out;
@@ -67,7 +67,7 @@ include __DIR__ . '/includes/header.php';
           <p class="text-body-md text-on-surface-variant italic">"<?= htmlspecialchars($snippet) ?>"</p>
         </div>
         <div class="flex justify-end">
-          <a href="detail.php?id=<?= (int)$r['id'] ?>" class="flex items-center gap-1 text-primary hover:underline font-label-sm text-label-sm">
+          <a href="detail.php?type=<?= urlencode($r['type']) ?>&id=<?= (int)$r['id'] ?>" class="flex items-center gap-1 text-primary hover:underline font-label-sm text-label-sm">
             상세 보기 <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
         </div>
       </div>
